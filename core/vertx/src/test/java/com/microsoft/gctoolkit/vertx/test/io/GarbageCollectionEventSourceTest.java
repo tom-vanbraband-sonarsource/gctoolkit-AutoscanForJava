@@ -18,7 +18,7 @@ import java.util.logging.Logger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-public class GarbageCollectionEventSourceTest {
+class GarbageCollectionEventSourceTest {
 
     private static final Logger LOG = Logger.getLogger(GarbageCollectionEventSourceTest.class.getName());
 
@@ -30,7 +30,7 @@ public class GarbageCollectionEventSourceTest {
     }
     
     @Test
-    public void testRotatingLogDirectory() {
+    void testRotatingLogDirectory() {
         Path path = new TestLogFile("rotating_directory").getFile().toPath();
         assertExpectedLineCountInLog(72210, loadLogFile(path, true));
     }
@@ -43,31 +43,31 @@ public class GarbageCollectionEventSourceTest {
         }
     */
     @Test
-    public void testGZipTarFileLineCount() {
+    void testGZipTarFileLineCount() {
         Path path = new TestLogFile("streaming/gc.log.tar.gz").getFile().toPath();
         assertExpectedLineCountInLog(410056, loadLogFile(path, false));
     }
 
     @Test
-    public void testSingleLogInZipLineCount() {
+    void testSingleLogInZipLineCount() {
         Path path = new TestLogFile("streaming/gc.log.zip").getFile().toPath();
         assertExpectedLineCountInLog(431604, loadLogFile(path, false));
     }
 
     @Test
-    public void testRotatingLogsLineCount() {
+    void testRotatingLogsLineCount() {
         Path path = new TestLogFile("rotating.zip").getFile().toPath();
         assertExpectedLineCountInLog(72210, loadLogFile(path, true));
     }
 
     @Test
-    public void testRotatingLogsRotatingLineCount() {
+    void testRotatingLogsRotatingLineCount() {
         Path path = new TestLogFile("rotating.zip").getFile().toPath();
         assertExpectedLineCountInLog(72210, loadLogFile(path, true));
     }
 
     @Test
-    public void testZippedDirectoryWithRotatingLogRotatingLineCount() {
+    void testZippedDirectoryWithRotatingLogRotatingLineCount() {
         Path path = new TestLogFile("streaming/rotating_directory.zip").getFile().toPath();
         assertExpectedLineCountInLog(72211, loadLogFile(path, true));
     }
