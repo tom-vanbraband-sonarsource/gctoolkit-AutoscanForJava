@@ -72,7 +72,7 @@ public class StreamGarbageCollectionLogFileTest {
     }
 
     @Test
-    public void testPlainTextFileRotatingLineCount() {
+    void testPlainTextFileRotatingLineCount() {
         Path path = new TestLogFile("gc.log").getFile().toPath();
         try {
             GCLogFile logFile = loadLogFile(path, true);
@@ -87,25 +87,25 @@ public class StreamGarbageCollectionLogFileTest {
     }
 
     @Test
-    public void testSingleLogInZipRotatingLineCount() {
+    void testSingleLogInZipRotatingLineCount() {
         Path path = new TestLogFile("gc.log.zip").getFile().toPath();
         assertExpectedLineCount(431603, loadLogFile(path, true));
     }
 
     @Test
-    public void testRotatingLogsRotatingLineCount() {
+    void testRotatingLogsRotatingLineCount() {
         Path path = new TestLogFile("rotating.zip").getFile().toPath();
         assertExpectedLineCount(72209, loadLogFile(path, true));
     }
 
     @Test
-    public void testZippedDirectoryWithRotatingLogRotatingLineCount() {
+    void testZippedDirectoryWithRotatingLogRotatingLineCount() {
         Path path = new TestLogFile("rotating_directory.zip").getFile().toPath();
         assertExpectedLineCount(72210, loadLogFile(path, true));
     }
 
     @Test
-    public void testGZipFileRotatingLineCount() {
+    void testGZipFileRotatingLineCount() {
         Path path = new TestLogFile("gc.log.gz").getFile().toPath();
         try {
             GCLogFile logFile = new RotatingGCLogFile(path);
