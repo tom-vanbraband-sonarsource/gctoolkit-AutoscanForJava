@@ -14,38 +14,38 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-public class StreamGarbageCollectionLogFileTest {
+class StreamGarbageCollectionLogFileTest {
     
     private GCLogFile loadLogFile(Path path, boolean rotating) {
         return rotating ? new RotatingGCLogFile(path) : new SingleGCLogFile(path);
     }
     
     @Test
-    public void testPlainTextFileLineCount() {
+    void testPlainTextFileLineCount() {
         Path path = new TestLogFile("streaming/gc.log").getFile().toPath();
         assertExpectedLineCount(431603, loadLogFile(path, false));
     }
 
     @Test
-    public void testSingleLogInZipLineCount() {
+    void testSingleLogInZipLineCount() {
         Path path = new TestLogFile("gc.log.zip").getFile().toPath();
         assertExpectedLineCount(431603, loadLogFile(path, false));
     }
 
     @Test
-    public void testRotatingLogsLineCount() {
+    void testRotatingLogsLineCount() {
         Path path = new TestLogFile("rotating.zip").getFile().toPath();
         assertExpectedLineCount(52029, loadLogFile(path, false));
     }
 
     @Test
-    public void testZippedDirectoryWithRotatingLogLineCount() {
+    void testZippedDirectoryWithRotatingLogLineCount() {
         Path path = new TestLogFile("rotating_directory.zip").getFile().toPath();
         assertExpectedLineCount(52029, loadLogFile(path, false));
     }
 
     @Test
-    public void testGZipFileLineCount() {
+    void testGZipFileLineCount() {
         Path path = new TestLogFile("gc.log.gz").getFile().toPath();
         assertExpectedLineCount(18304, loadLogFile(path, false));
     }
@@ -54,13 +54,13 @@ public class StreamGarbageCollectionLogFileTest {
     todo: not yet implemented so test should "fail"
      */
     @Test
-    public void testGZipTarFileLineCount() {
+    void testGZipTarFileLineCount() {
         Path path = new TestLogFile("gc.log.tar.gz").getFile().toPath();
         assertExpectedLineCount(410055, loadLogFile(path, false));
     }
 
     @Test
-    public void testFilesInDirectoryTotalLineCount() {
+    void testFilesInDirectoryTotalLineCount() {
         Path path = new TestLogFile("rotating_directory").getFile().toPath();
         try {
             GCLogFile logFile = loadLogFile(path, true);
@@ -72,7 +72,7 @@ public class StreamGarbageCollectionLogFileTest {
     }
 
     @Test
-    public void testPlainTextFileRotatingLineCount() {
+    void testPlainTextFileRotatingLineCount() {
         Path path = new TestLogFile("gc.log").getFile().toPath();
         try {
             GCLogFile logFile = loadLogFile(path, true);
@@ -87,25 +87,25 @@ public class StreamGarbageCollectionLogFileTest {
     }
 
     @Test
-    public void testSingleLogInZipRotatingLineCount() {
+    void testSingleLogInZipRotatingLineCount() {
         Path path = new TestLogFile("gc.log.zip").getFile().toPath();
         assertExpectedLineCount(431603, loadLogFile(path, true));
     }
 
     @Test
-    public void testRotatingLogsRotatingLineCount() {
+    void testRotatingLogsRotatingLineCount() {
         Path path = new TestLogFile("rotating.zip").getFile().toPath();
         assertExpectedLineCount(72209, loadLogFile(path, true));
     }
 
     @Test
-    public void testZippedDirectoryWithRotatingLogRotatingLineCount() {
+    void testZippedDirectoryWithRotatingLogRotatingLineCount() {
         Path path = new TestLogFile("rotating_directory.zip").getFile().toPath();
         assertExpectedLineCount(72210, loadLogFile(path, true));
     }
 
     @Test
-    public void testGZipFileRotatingLineCount() {
+    void testGZipFileRotatingLineCount() {
         Path path = new TestLogFile("gc.log.gz").getFile().toPath();
         try {
             GCLogFile logFile = new RotatingGCLogFile(path);
@@ -127,7 +127,7 @@ public class StreamGarbageCollectionLogFileTest {
 //    }
 
     @Test
-    public void testDirectoryRotating() {
+    void testDirectoryRotating() {
         Path path = new TestLogFile("rotating_directory").getFile().toPath();
         assertExpectedLineCount(72209, loadLogFile(path, true));
     }
